@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contract 0400BR01 — Cancellation &amp; Liquidated Damages</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #eeede8;
+    --bg-danger: #fcebeb;
+    --bg-warning: #faeeda;
+    --bg-success: #eaf3de;
+    --bg-info: #e6f1fb;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --text-danger: #a32d2d;
+    --text-warning: #854f0b;
+    --text-success: #3b6d11;
+    --text-info: #185fa5;
+    --border-tertiary: rgba(26,26,24,0.12);
+    --border-secondary: rgba(26,26,24,0.22);
+    --border-danger: rgba(163,45,45,0.3);
+    --border-warning: rgba(133,79,11,0.3);
+    --border-success: rgba(59,109,17,0.3);
+    --border-info: rgba(24,95,165,0.3);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #2a2a28;
+      --bg-tertiary: #141412;
+      --bg-danger: #2d1a1a;
+      --bg-warning: #2d2210;
+      --bg-success: #182610;
+      --bg-info: #0f1e30;
+      --text-primary: #e8e6df;
+      --text-secondary: #b4b2a9;
+      --text-tertiary: #888780;
+      --text-danger: #f09595;
+      --text-warning: #fac775;
+      --text-success: #97c459;
+      --text-info: #85b7eb;
+      --border-tertiary: rgba(232,230,223,0.1);
+      --border-secondary: rgba(232,230,223,0.2);
+      --border-danger: rgba(240,149,149,0.25);
+      --border-warning: rgba(250,199,117,0.25);
+      --border-success: rgba(151,196,89,0.25);
+      --border-info: rgba(133,183,235,0.25);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 1.5rem;
+  }
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border-tertiary);
+    overflow: hidden;
+  }
+  .topbar {
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border-tertiary);
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .topbar-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar-title i { font-size: 16px; color: var(--text-secondary); }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .nav {
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border-tertiary);
+    padding: 0 1.25rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    font-size: 13px;
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .nav-tab:hover { color: var(--text-primary); }
+  .nav-tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+    font-weight: 500;
+  }
+  .tab-panel { display: none; padding: 1.25rem; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+  .alert {
+    background: var(--bg-warning);
+    border: 0.5px solid var(--border-warning);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-warning);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .alert i { font-size: 16px; flex-shrink: 0; }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  .grid2f { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: repeat(2,1fr); }
+  }
+  .card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+  }
+  .card-head {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .card-head i { font-size: 15px; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fval {
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-md);
+    padding: 6px 10px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+  }
+  .fval.editable {
+    border-color: var(--border-secondary);
+    cursor: text;
+  }
+  input[type="text"], input[type="date"], select {
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    padding: 6px 10px;
+    width: 100%;
+    min-height: 32px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus, input[type="date"]:focus, select:focus {
+    border-color: var(--text-info);
+    box-shadow: 0 0 0 2px var(--bg-info);
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--text-danger);
+    cursor: pointer;
+  }
+  .metric {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+  }
+  .metric-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .metric-val { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+  .metric-val.danger { color: var(--text-danger); }
+  .metric-val.warning { color: var(--text-warning); }
+  .divider { border: none; border-top: 0.5px solid var(--border-tertiary); margin: 12px 0; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: var(--radius-md);
+  }
+  .bd { background: var(--bg-danger); color: var(--text-danger); }
+  .bw { background: var(--bg-warning); color: var(--text-warning); }
+  .bs { background: var(--bg-success); color: var(--text-success); }
+  .bi { background: var(--bg-info); color: var(--text-info); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  .tbl th {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 0.5px solid var(--border-tertiary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .tbl td {
+    padding: 9px 10px;
+    border-bottom: 0.5px solid var(--border-tertiary);
+    color: var(--text-primary);
+    vertical-align: middle;
+  }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr.current-row { background: var(--bg-danger); }
+  .tbl tr.current-row td { color: var(--text-danger); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+  .dot-g { background: #3B6D11; }
+  .dot-w { background: #BA7517; }
+  .dot-r { background: #A32D2D; }
+  .btn {
+    font-family: var(--font);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-secondary);
+    background: transparent;
+    color: var(--text-primary);
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--bg-secondary); }
+  .btn i { font-size: 15px; }
+  .btn-d { background: var(--bg-danger); border-color: var(--border-danger); color: var(--text-danger); }
+  .btn-d:hover { filter: brightness(0.95); }
+  .btn-i { background: var(--bg-info); border-color: var(--border-info); color: var(--text-info); }
+  .btn-i:hover { filter: brightness(0.95); }
+  .btn-s { background: var(--bg-success); border-color: var(--border-success); color: var(--text-success); }
+  .ab { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .slider-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .slider-row label { font-size: 12px; color: var(--text-secondary); min-width: 100px; }
+  .slider-row span { font-size: 13px; font-weight: 500; min-width: 52px; text-align: right; color: var(--text-primary); }
+  .cost-out { font-size: 24px; font-weight: 500; color: var(--text-danger); }
+  .note { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; line-height: 1.6; }
+  .ld-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border-tertiary);
+  }
+  .ld-row:last-of-type { border-bottom: none; }
+  .ld-ico {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg-danger);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ld-ico i { font-size: 14px; color: var(--text-danger); }
+  .ld-ico.warn { background: var(--bg-warning); }
+  .ld-ico.warn i { color: var(--text-warning); }
+  .ld-body { flex: 1; }
+  .ld-body p { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+  .ld-body .tags { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+  .ld-amt { font-size: 13px; font-weight: 500; color: var(--text-danger); white-space: nowrap; padding-top: 4px; }
+  .total-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+  .metrics-mini { display: flex; gap: 8px; flex-wrap: wrap; }
+  .metric-sm { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 8px 14px; min-width: 100px; }
+  .metric-sm .metric-label { font-size: 11px; }
+  .metric-sm .metric-val { font-size: 16px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .incident-form { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem; margin-top: 12px; display: none; }
+  .incident-form.open { display: block; }
+  .incident-form h4 { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  textarea {
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    padding: 8px 10px;
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--text-info); }
+  .log-entry {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .log-entry .log-meta { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
+  .empty-state { text-align: center; padding: 2rem; color: var(--text-tertiary); font-size: 13px; }
+  .empty-state i { font-size: 32px; display: block; margin-bottom: 8px; }
+  .datepicker-wrap { position: relative; display: flex; align-items: center; }
+  .datepicker-wrap .dp-display { flex: 1; padding-right: 36px; }
+  .datepicker-wrap .dp-btn {
+    position: absolute; right: 6px;
+    background: none; border: none; cursor: pointer; padding: 2px 4px;
+    color: var(--text-tertiary); display: flex; align-items: center;
+    font-size: 15px; transition: color 0.15s; pointer-events: none;
+  }
+  .datepicker-wrap .dp-btn:hover { color: var(--text-primary); }
+  .datepicker-wrap .dp-native {
+    position: absolute; right: 0; top: 0; width: 32px; height: 100%;
+    opacity: 0; cursor: pointer; z-index: 2;
+  }
+  .progress-bar-wrap { background: var(--bg-secondary); border-radius: 99px; height: 6px; margin-top: 8px; overflow: hidden; }
+  .progress-bar { height: 6px; border-radius: 99px; background: var(--text-danger); transition: width 0.3s; }
+
+  /* Cancellation incident logger */
+  .ci-form { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem; margin-top: 12px; display: none; }
+  .ci-form.open { display: block; }
+  .ci-form h4 { font-size: 13px; font-weight: 500; margin-bottom: 12px; color: var(--text-primary); }
+  .ci-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .ci-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width:640px) { .ci-grid3,.ci-grid2 { grid-template-columns:1fr; } }
+  .scic-accordion { border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 8px; }
+  .scic-accordion-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--bg-secondary); cursor: pointer;
+    user-select: none; transition: background 0.15s;
+  }
+  .scic-accordion-head:hover { background: var(--bg-tertiary); }
+  .scic-accordion-head .scic-title { font-size: 13px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+  .scic-accordion-head .scic-meta { font-size: 12px; color: var(--text-tertiary); display: flex; align-items: center; gap: 8px; }
+  .scic-accordion-body { display: none; padding: 12px 14px; border-top: 0.5px solid var(--border-tertiary); background: var(--bg-primary); }
+  .scic-accordion-body.open { display: block; }
+  .ci-entry { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 8px; font-size: 13px; }
+  .ci-entry:last-child { margin-bottom: 0; }
+  .ci-entry .ci-meta { font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ci-entry .ci-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .ci-entry .ci-kv { display: flex; flex-direction: column; gap: 1px; }
+  .ci-entry .ci-kv span:first-child { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .ci-entry .ci-kv span:last-child { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+  .ci-entry .ci-cost { margin-top: 8px; font-size: 12px; color: var(--text-danger); font-weight: 500; border-top: 0.5px solid var(--border-tertiary); padding-top: 6px; display: flex; gap: 16px; }
+  .weeks-chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-md); }
+  .weeks-chip.danger { background: var(--bg-danger); color: var(--text-danger); }
+  .weeks-chip.warning { background: var(--bg-warning); color: var(--text-warning); }
+  .weeks-chip.success { background: var(--bg-success); color: var(--text-success); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="topbar">
+    <div class="topbar-title">
+      <i class="ti ti-file-text"></i>
+      Contract 0400BR01 — Cancellation &amp; liquidated damages
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" onclick="exportData()"><i class="ti ti-download"></i>Export</button>
+      <button class="btn btn-d" onclick="confirmCancel()"><i class="ti ti-x"></i>Notify cancellation</button>
+    </div>
+  </div>
+
+  <div class="nav" id="nav">
+    <div class="nav-tab active" onclick="showTab('overview',this)">Overview</div>
+    <div class="nav-tab" onclick="showTab('calculator',this)">Cost calculator</div>
+    <div class="nav-tab" onclick="showTab('ld',this)">LD tracker</div>
+    <div class="nav-tab" onclick="showTab('audit',this)">Audit log</div>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div class="tab-panel active" id="tab-overview">
+
+    <div class="alert" id="main-alert">
+      <i class="ti ti-alert-triangle"></i>
+      <span>Meeting in <strong>4 full weeks</strong> — cancellation now triggers a <strong>40% charge (€32,000)</strong>. Next threshold in 7 days: rate increases to 60%.</span>
+    </div>
+
+    <div class="grid4">
+      <div class="metric"><p class="metric-label">Weeks remaining</p><p class="metric-val warning" id="ov-weeks">4</p></div>
+      <div class="metric"><p class="metric-label">Current rate</p><p class="metric-val danger" id="ov-rate">40%</p></div>
+      <div class="metric"><p class="metric-label">Cancellation cost</p><p class="metric-val danger" id="ov-cost">€32,000</p></div>
+      <div class="metric"><p class="metric-label">LD exposure</p><p class="metric-val danger" id="ov-ld">€5,000</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <p class="card-head"><i class="ti ti-clipboard-text"></i>Contract details</p>
+        <div class="grid2f">
+          <div class="field"><label>SCIC code</label><input type="text" id="ref" value="0400BR01"></div>
+          <div class="field"><label>Service</label><input type="text" id="svc" value="Interpreting services"></div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Dates &amp; notice period</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+              <div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:3px">Meeting date</div>
+                <div class="datepicker-wrap" id="dp-mtg-date"><input type="text" class="dp-display" placeholder="DD/MM/YYYY" value="18/06/2026" oninput="dpTextInput(this,'mtg-date')" onblur="dpTextBlur(this,'mtg-date')" maxlength="10"><span class="dp-btn"><i class="ti ti-calendar"></i></span><input type="date" id="mtg-date" value="2026-06-18" class="dp-native" onchange="dpNativeChange(this,'mtg-date');recalcAll()"></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:3px">Cancellation date</div>
+                <div class="datepicker-wrap" id="dp-cancel-date"><input type="text" class="dp-display" placeholder="DD/MM/YYYY" value="21/05/2026" oninput="dpTextInput(this,'cancel-date')" onblur="dpTextBlur(this,'cancel-date')" maxlength="10"><span class="dp-btn"><i class="ti ti-calendar"></i></span><input type="date" id="cancel-date" value="2026-05-21" class="dp-native" onchange="dpNativeChange(this,'cancel-date');recalcAll()"></div>
+              </div>
+              <div id="weeks-pill" style="height:32px;display:flex;align-items:center;padding:0 12px;border-radius:var(--radius-md);font-size:12px;font-weight:500;white-space:nowrap;background:var(--bg-warning);color:var(--text-warning);border:0.5px solid var(--border-warning)">4 weeks</div>
+            </div>
+          </div>
+          <div class="field"><label>Segment value (€)</label><input type="text" id="contract-val" value="80000" oninput="recalcAll()"></div>
+
+          <div class="field"><label>Location</label>
+            <select id="location" onchange="recalcAll()">
+              <option value="brussels">Brussels (region)</option>
+              <option value="luxembourg">Luxembourg (city)</option>
+              <option value="other">Other (T&amp;A excluded)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1"><label>Incident number</label>
+            <select id="incident-number" onchange="updateCiBadge()"></select>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border-tertiary)">
+          <button class="btn btn-d" style="width:100%;justify-content:center" onclick="logCancellationFromOverview()">
+            <i class="ti ti-file-minus"></i>Log cancellation
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-head"><i class="ti ti-calculator"></i>Cost summary</p>
+        <div class="grid2f" style="margin-bottom:12px">
+          <div class="metric"><p class="metric-label">Segment value</p><p class="metric-val" id="sum-base" style="font-size:16px">€80,000</p></div>
+          <div class="metric"><p class="metric-label">T&amp;A excluded</p><p class="metric-val" id="sum-ta" style="font-size:16px">€0</p></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px">Applicable rate</p>
+            <p style="font-size:18px;font-weight:500;color:var(--text-danger)" id="sum-rate">40%</p>
+          </div>
+          <div style="text-align:right">
+            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px">Cancellation cost due</p>
+            <p class="cost-out" id="sum-cost">€32,000</p>
+          </div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="rate-bar" style="width:40%"></div></div>
+        <p class="note" id="location-note">Meeting in Brussels region — transport &amp; accommodation costs are included in the calculation.</p>
+        <div class="ab">
+          <button class="btn" onclick="showTab('calculator', document.querySelectorAll('.nav-tab')[1])"><i class="ti ti-sliders"></i>Adjust values</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-head"><i class="ti ti-table"></i>Cancellation cost schedule</p>
+      <table class="tbl">
+        <colgroup><col style="width:56%"><col style="width:14%"><col style="width:30%"></colgroup>
+        <thead>
+          <tr><th>Cancellation window</th><th>Rate</th><th>Status</th></tr>
+        </thead>
+        <tbody id="schedule-table">
+        </tbody>
+      </table>
+      <p class="note">* Percentage of interpreting services value. Transport &amp; accommodation costs excluded for meetings outside Brussels (region) and Luxembourg (city).</p>
+    </div>
+
+    <!-- CANCELLATION INCIDENT LOGGER -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0">
+        <p class="card-head" style="margin-bottom:0"><i class="ti ti-file-minus"></i>Cancellation incidents</p>
+        <span id="ci-incident-badge" style="display:none;font-size:11px;font-weight:500;background:var(--bg-info);color:var(--text-info);border:0.5px solid var(--border-info);border-radius:var(--radius-md);padding:2px 10px;letter-spacing:0.03em">
+          <i class="ti ti-hash" style="font-size:11px;vertical-align:-1px"></i> <span id="ci-incident-badge-num"></span>
+        </span>
+      </div>
+
+      <div class="ci-form" id="ci-form">
+        <h4>Log new cancellation incident</h4>
+        <div class="ci-grid2" style="margin-bottom:10px">
+          <div class="field">
+            <label>Incident number</label>
+            <select id="ci-incident-number">
+              <option value="">— Select —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Incident title / description</label>
+            <input type="text" id="ci-title" placeholder="e.g. INC-2026-001 or brief description">
+          </div>
+        </div>
+        <div class="ci-grid3">
+          <div class="field">
+            <label>SCIC code</label>
+            <input type="text" id="ci-scic" placeholder="e.g. 0400BR01">
+          </div>
+          <div class="field">
+            <label>Meeting date</label>
+            <div class="datepicker-wrap" id="dp-ci-mtg-date"><input type="text" class="dp-display" placeholder="DD/MM/YYYY" value="" oninput="dpTextInput(this,'ci-mtg-date')" onblur="dpTextBlur(this,'ci-mtg-date')" maxlength="10"><span class="dp-btn"><i class="ti ti-calendar"></i></span><input type="date" id="ci-mtg-date" class="dp-native" onchange="dpNativeChange(this,'ci-mtg-date');calcCiWeeks()"></div>
+          </div>
+          <div class="field">
+            <label>Cancellation date</label>
+            <div class="datepicker-wrap" id="dp-ci-cancel-date"><input type="text" class="dp-display" placeholder="DD/MM/YYYY" value="" oninput="dpTextInput(this,'ci-cancel-date')" onblur="dpTextBlur(this,'ci-cancel-date')" maxlength="10"><span class="dp-btn"><i class="ti ti-calendar"></i></span><input type="date" id="ci-cancel-date" class="dp-native" onchange="dpNativeChange(this,'ci-cancel-date');calcCiWeeks()"></div>
+          </div>
+        </div>
+        <div class="ci-grid3">
+          <div class="field">
+            <label>Weeks between dates</label>
+            <div class="fval" id="ci-weeks-display" style="font-weight:600;color:var(--text-warning)">—</div>
+          </div>
+          <div class="field">
+            <label>Segment value (€)</label>
+            <input type="text" id="ci-segment-val" placeholder="e.g. 80000" oninput="calcCiCost()">
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <select id="ci-location" onchange="calcCiCost()">
+              <option value="brussels">Brussels (region)</option>
+              <option value="luxembourg">Luxembourg (city)</option>
+              <option value="other">Other (T&amp;A excluded)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ci-grid2" style="margin-bottom:10px">
+          <div class="field">
+            <label>Cancellation cost amount</label>
+            <div class="fval" id="ci-cost-display" style="font-weight:600;color:var(--text-danger)">—</div>
+          </div>
+          <div class="field">
+            <label>Cancellation cost %</label>
+            <div class="fval" id="ci-rate-display" style="font-weight:600;color:var(--text-danger)">—</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-d" onclick="saveCiIncident()"><i class="ti ti-check"></i>Save</button>
+          <button class="btn" onclick="toggleCiForm()"><i class="ti ti-x"></i>Cancel</button>
+        </div>
+      </div>
+
+      <div id="ci-log" style="margin-top:12px">
+        <div class="empty-state" id="ci-empty"><i class="ti ti-inbox"></i>No cancellation incidents logged yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CALCULATOR TAB -->
+  <div class="tab-panel" id="tab-calculator">
+    <div class="card">
+      <p class="card-head"><i class="ti ti-calculator"></i>Interactive cost calculator</p>
+      <div class="slider-row">
+        <label>Weeks until meeting</label>
+        <input type="range" min="0" max="6" step="1" value="4" id="sl-weeks" oninput="updateCalc()">
+        <span id="out-weeks">4 weeks</span>
+      </div>
+      <div class="slider-row">
+        <label>Segment value (€)</label>
+        <input type="range" min="10000" max="300000" step="1000" value="80000" id="sl-val" oninput="updateCalc()">
+        <span id="out-val">€80,000</span>
+      </div>
+      <div class="slider-row">
+        <label>T&amp;A to exclude (€)</label>
+        <input type="range" min="0" max="30000" step="500" value="0" id="sl-ta" oninput="updateCalc()">
+        <span id="out-ta">€0</span>
+      </div>
+      <hr class="divider">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:4px">Applicable rate</p>
+          <p style="font-size:20px;font-weight:500;color:var(--text-danger)" id="calc-rate">40%</p>
+        </div>
+        <div style="text-align:right">
+          <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:4px">Cancellation cost due</p>
+          <p class="cost-out" id="calc-cost">€32,000</p>
+        </div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="calc-bar" style="width:40%"></div></div>
+      <p class="note">Adjust sliders to model different scenarios. Transport &amp; accommodation costs should be excluded when the meeting is held outside Brussels (region) or Luxembourg (city).</p>
+    </div>
+
+    <div class="card">
+      <p class="card-head"><i class="ti ti-table"></i>Full rate schedule reference</p>
+      <table class="tbl">
+        <colgroup><col style="width:56%"><col style="width:14%"><col style="width:30%"></colgroup>
+        <thead><tr><th>Window</th><th>Rate</th><th id="ref-tbl-head">calc-cost amount</th></tr></thead>
+        <tbody>
+          <tr><td>Less than 6 full weeks</td><td><span class="badge bw">20%</span></td><td id="ref-row-20">€16,000</td></tr>
+          <tr><td>Less than 5 full weeks</td><td><span class="badge bw">30%</span></td><td id="ref-row-30">€24,000</td></tr>
+          <tr><td>Less than 4 full weeks</td><td><span class="badge bd">40%</span></td><td id="ref-row-40">€32,000</td></tr>
+          <tr><td>Less than 3 full weeks</td><td><span class="badge bd">60%</span></td><td id="ref-row-60">€48,000</td></tr>
+          <tr><td>Less than 2 full weeks</td><td><span class="badge bd">80%</span></td><td id="ref-row-80">€64,000</td></tr>
+          <tr><td>Less than 1 full week</td><td><span class="badge bd">100%</span></td><td id="ref-row-100">€80,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LD TRACKER TAB -->
+  <div class="tab-panel" id="tab-ld">
+
+    <div class="card">
+      <div class="section-head">
+        <p class="card-head" style="margin:0"><i class="ti ti-alert-circle"></i>Liquidated damages — §4.5</p>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="toggleIncidentForm()"><i class="ti ti-plus"></i>Log incident</button>
+          <button class="btn" onclick="exportLD()"><i class="ti ti-file-export"></i>Export log</button>
+        </div>
+      </div>
+
+      <div class="ld-row">
+        <div class="ld-ico"><i class="ti ti-clock"></i></div>
+        <div class="ld-body">
+          <p>Failure to provide interpreting services in a timely manner, per contract and purchase order</p>
+          <div class="tags">
+            <span class="badge bi">Per language</span>
+            <span class="badge bs" id="ld1-count">0 incidents</span>
+          </div>
+        </div>
+        <div class="ld-amt">€5,000 / lang</div>
+      </div>
+
+      <div class="ld-row">
+        <div class="ld-ico"><i class="ti ti-file-description"></i></div>
+        <div class="ld-body">
+          <p>Failure to submit quality supporting documents in a timely manner (requirements 3.4.1–3.4.5)</p>
+          <div class="tags">
+            <span class="badge bi">Per requirement</span>
+            <span class="badge bs" id="ld2-count">0 incidents</span>
+          </div>
+        </div>
+        <div class="ld-amt">€20,000 / req</div>
+      </div>
+
+      <div class="ld-row">
+        <div class="ld-ico"><i class="ti ti-list-check"></i></div>
+        <div class="ld-body">
+          <p>Failure to provide or implement action plan under 3.4.6 effectively and on time</p>
+          <div class="tags">
+            <span class="badge bi">Per calendar day</span>
+            <span class="badge bs" id="ld3-count">0 days</span>
+          </div>
+        </div>
+        <div class="ld-amt">€1,000 / day</div>
+      </div>
+
+      <div class="ld-row">
+        <div class="ld-ico warn"><i class="ti ti-writing"></i></div>
+        <div class="ld-body">
+          <p>Failure to collect Annex 7 signatures or return original documents within 24h upon request</p>
+          <div class="tags">
+            <span class="badge bi">Per interpreter</span>
+            <span class="badge bw" id="ld4-count">1 open incident</span>
+          </div>
+        </div>
+        <div class="ld-amt">€5,000 / interp.</div>
+      </div>
+
+      <hr class="divider">
+      <div class="total-row">
+        <div class="metrics-mini">
+          <div class="metric-sm"><p class="metric-label">Total LD exposure</p><p class="metric-val danger" id="ld-total-exp">€5,000</p></div>
+          <div class="metric-sm"><p class="metric-label">Open incidents</p><p class="metric-val" id="ld-open">1</p></div>
+          <div class="metric-sm"><p class="metric-label">Resolved</p><p class="metric-val" id="ld-resolved">0</p></div>
+        </div>
+      </div>
+
+      <div class="incident-form" id="incident-form">
+        <h4>Log new incident</h4>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:10px">
+          <div class="field">
+            <label>Damage type</label>
+            <select id="inc-type">
+              <option value="5000">Untimely service (€5,000/lang)</option>
+              <option value="20000">Missing quality docs (€20,000/req)</option>
+              <option value="1000">Action plan delay (€1,000/day)</option>
+              <option value="5000b">Annex 7 signature (€5,000/interp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Units</label>
+            <select id="inc-units"></select>
+          </div>
+          <div class="field">
+            <label>Date of incident</label>
+            <div class="datepicker-wrap" id="dp-inc-date"><input type="text" class="dp-display" placeholder="DD/MM/YYYY" value="21/05/2026" oninput="dpTextInput(this,'inc-date')" onblur="dpTextBlur(this,'inc-date')" maxlength="10"><span class="dp-btn"><i class="ti ti-calendar"></i></span><input type="date" id="inc-date" value="2026-05-21" class="dp-native" onchange="dpNativeChange(this,'inc-date')"></div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>Notes</label>
+          <textarea id="inc-notes" placeholder="Describe the incident..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-d" onclick="saveIncident()"><i class="ti ti-check"></i>Save incident</button>
+          <button class="btn" onclick="toggleIncidentForm()"><i class="ti ti-x"></i>Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="incidents-card">
+      <p class="card-head"><i class="ti ti-history"></i>Incident log</p>
+      <div id="incident-log">
+        <div class="log-entry">
+          <p class="log-meta">21 May 2026 — Annex 7 signature (€5,000/interp) · 1 unit</p>
+          <p>Interpreter J. Masson did not sign declaration before entering contracting authority's building. Original document requested; not returned within 24h.</p>
+          <p style="margin-top:6px;font-size:12px;color:var(--text-danger);font-weight:500">Financial impact: 1 × €5,000 = <strong>€5,000</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIT LOG TAB -->
+  <div class="tab-panel" id="tab-audit">
+    <div class="card">
+      <p class="card-head"><i class="ti ti-list"></i>Audit trail</p>
+      <div id="audit-log">
+        <div class="log-entry">
+          <p class="log-meta">21 May 2026, 09:14 — System</p>
+          <p>Contract 0400BR01 loaded. Meeting date: 18 Jun 2026. Weeks remaining: 4. Applicable rate: 40%.</p>
+        </div>
+        <div class="log-entry">
+          <p class="log-meta">21 May 2026, 10:32 — User</p>
+          <p>Incident logged: Annex 7 signature failure — interpreter J. Masson. LD exposure: €5,000.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const RATES = [100, 100, 80, 60, 40, 30, 20];
+const SCHEDULE = [
+  { weeks: 6, rate: 20 },
+  { weeks: 5, rate: 30 },
+  { weeks: 4, rate: 40 },
+  { weeks: 3, rate: 60 },
+  { weeks: 2, rate: 80 },
+  { weeks: 1, rate: 100 },
+];
+
+function getRate(weeks) {
+  if (weeks >= 6) return 0;
+  if (weeks >= 5) return 20;
+  if (weeks >= 4) return 30;
+  if (weeks >= 3) return 40;
+  if (weeks >= 2) return 60;
+  if (weeks >= 1) return 80;
+  return 100;
+}
+
+function getCurrentWeeks() {
+  const mtg = new Date(document.getElementById('mtg-date').value);
+  const cancelEl = document.getElementById('cancel-date');
+  const cancelVal = cancelEl && cancelEl.value ? cancelEl.value : '2026-05-21';
+  const cancelDate = new Date(cancelVal);
+  const diff = Math.floor((mtg - cancelDate) / (7 * 24 * 60 * 60 * 1000));
+  return Math.max(0, diff);
+}
+
+function fmt(v) { return '€' + Math.round(v).toLocaleString('en-EU'); }
+
+function buildScheduleTable() {
+  const weeks = getCurrentWeeks();
+  const tbody = document.getElementById('schedule-table');
+  tbody.innerHTML = '';
+  const rows = [
+    { label: 'Less than 6 full weeks before meeting', rate: 20, threshold: 6 },
+    { label: 'Less than 5 full weeks before meeting', rate: 30, threshold: 5 },
+    { label: 'Less than 4 full weeks before meeting', rate: 40, threshold: 4 },
+    { label: 'Less than 3 full weeks before meeting', rate: 60, threshold: 3 },
+    { label: 'Less than 2 full weeks before meeting', rate: 80, threshold: 2 },
+    { label: 'Less than 1 full week before meeting', rate: 100, threshold: 1 },
+  ];
+  rows.forEach(r => {
+    const isCurrent = weeks < r.threshold && weeks >= (r.threshold - 1);
+    const isPast = weeks >= r.threshold;
+    const tr = document.createElement('tr');
+    if (isCurrent) tr.className = 'current-row';
+    const bClass = r.rate >= 40 ? 'bd' : 'bw';
+    let status = '';
+    if (isPast) status = `<span class="dot dot-w"></span>Passed`;
+    else if (isCurrent) status = `<strong><span class="dot dot-r"></span>Current</strong>`;
+    else status = `<span class="dot dot-g"></span>Upcoming`;
+    tr.innerHTML = `<td>${isCurrent ? '<strong>' + r.label + '</strong>' : r.label}</td><td><span class="badge ${bClass}">${r.rate}%</span></td><td>${status}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function recalcAll() {
+  const weeks = getCurrentWeeks();
+  const val = parseFloat(document.getElementById('contract-val').value.replace(/[^0-9.]/g,'')) || 0;
+  const loc = document.getElementById('location').value;
+  const ta = loc === 'other' ? val * 0.1 : 0;
+  const base = Math.max(0, val - ta);
+  const rate = getRate(weeks);
+  const cost = base * (rate / 100);
+
+  const pill = document.getElementById('weeks-pill');
+  if (pill) {
+    pill.textContent = weeks + ' week' + (weeks !== 1 ? 's' : '');
+    if (weeks <= 1) {
+      pill.style.background = 'var(--bg-danger)'; pill.style.color = 'var(--text-danger)'; pill.style.borderColor = 'var(--border-danger)';
+    } else if (weeks <= 3) {
+      pill.style.background = 'var(--bg-warning)'; pill.style.color = 'var(--text-warning)'; pill.style.borderColor = 'var(--border-warning)';
+    } else {
+      pill.style.background = 'var(--bg-success)'; pill.style.color = 'var(--text-success)'; pill.style.borderColor = 'var(--border-success)';
+    }
+  }
+
+  document.getElementById('ov-weeks').textContent = weeks;
+  document.getElementById('ov-rate').textContent = rate + '%';
+  document.getElementById('ov-cost').textContent = fmt(cost);
+  document.getElementById('sum-base').textContent = fmt(val);
+  document.getElementById('sum-ta').textContent = fmt(ta);
+  document.getElementById('sum-rate').textContent = rate + '%';
+  document.getElementById('sum-cost').textContent = fmt(cost);
+  document.getElementById('rate-bar').style.width = rate + '%';
+  document.getElementById('location-note').textContent = loc === 'other'
+    ? 'Meeting outside Brussels/Luxembourg — transport & accommodation costs excluded (~10% estimate).'
+    : 'Meeting in Brussels/Luxembourg — transport & accommodation included in calculation.';
+
+  document.getElementById('main-alert').querySelector('span').innerHTML =
+    `Meeting in <strong>${weeks} full week${weeks !== 1 ? 's' : ''}</strong> — cancellation now triggers a <strong>${rate}% charge (${fmt(cost)})</strong>.`;
+
+  buildScheduleTable();
+}
+
+function updateCalc() {
+  const w = parseInt(document.getElementById('sl-weeks').value);
+  const v = parseInt(document.getElementById('sl-val').value);
+  const ta = parseInt(document.getElementById('sl-ta').value);
+  const rate = getRate(w);
+  const base = Math.max(0, v - ta);
+  const cost = base * (rate / 100);
+  document.getElementById('out-weeks').textContent = w + ' week' + (w !== 1 ? 's' : '');
+  document.getElementById('out-val').textContent = fmt(v);
+  document.getElementById('out-ta').textContent = fmt(ta);
+  document.getElementById('calc-rate').textContent = rate + '%';
+  document.getElementById('calc-cost').textContent = fmt(cost);
+  document.getElementById('calc-bar').style.width = rate + '%';
+
+  // Update reference table to reflect current calc-cost segment value
+  [20, 30, 40, 60, 80, 100].forEach(r => {
+    const el = document.getElementById('ref-row-' + r);
+    if (el) el.textContent = fmt(base * (r / 100));
+  });
+}
+
+function showTab(name, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+let incidentCount = 1;
+let ldExposure = 5000;
+
+const EU_LANGS = [
+  {code:'BG',name:'Bulgarian'},{code:'HR',name:'Croatian'},{code:'CS',name:'Czech'},
+  {code:'DA',name:'Danish'},{code:'NL',name:'Dutch'},{code:'ET',name:'Estonian'},
+  {code:'FI',name:'Finnish'},{code:'FR',name:'French'},{code:'DE',name:'German'},
+  {code:'EL',name:'Greek'},{code:'HU',name:'Hungarian'},{code:'GA',name:'Irish'},
+  {code:'IT',name:'Italian'},{code:'LV',name:'Latvian'},{code:'LT',name:'Lithuanian'},
+  {code:'MT',name:'Maltese'},{code:'PL',name:'Polish'},{code:'PT',name:'Portuguese'},
+  {code:'RO',name:'Romanian'},{code:'SK',name:'Slovak'},{code:'SL',name:'Slovenian'},
+  {code:'ES',name:'Spanish'},{code:'SV',name:'Swedish'},{code:'EN',name:'English'}
+];
+const OTHER_LANGS = [
+  {code:'AR',name:'Arabic'},{code:'ZH',name:'Chinese (Mandarin)'},{code:'HR',name:'Croatian'},
+  {code:'JA',name:'Japanese'},{code:'KO',name:'Korean'},{code:'NO',name:'Norwegian'},
+  {code:'RU',name:'Russian'},{code:'SR',name:'Serbian'},{code:'TR',name:'Turkish'},
+  {code:'UK',name:'Ukrainian'},{code:'HI',name:'Hindi'},{code:'FA',name:'Persian'},
+  {code:'ID',name:'Indonesian'},{code:'MS',name:'Malay'},{code:'SW',name:'Swahili'},
+  {code:'VI',name:'Vietnamese'}
+];
+
+
+
+
+
+function populateUnits() {
+  const sel = document.getElementById('inc-units');
+  sel.innerHTML = '';
+  for (let i = 1; i <= 100; i++) {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = i;
+    sel.appendChild(o);
+  }
+}
+
+function populateIncidentNumbers() {
+  ['incident-number', 'ci-incident-number'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">— Select —</option>';
+    for (let i = 1; i <= 500; i++) {
+      const o = document.createElement('option');
+      o.value = i; o.textContent = i;
+      sel.appendChild(o);
+    }
+  });
+}
+
+function toggleIncidentForm() {
+  document.getElementById('incident-form').classList.toggle('open');
+}
+
+function saveIncident() {
+  const type = document.getElementById('inc-type');
+  const units = parseInt(document.getElementById('inc-units').value) || 1;
+  const date = document.getElementById('inc-date').value;
+  const notes = document.getElementById('inc-notes').value || 'No notes provided.';
+  const typeText = type.options[type.selectedIndex].text;
+  const amountMatch = typeText.match(/€([\d,]+)/);
+  const unitAmt = amountMatch ? parseInt(amountMatch[1].replace(',','')) : 1000;
+  const totalAmt = unitAmt * units;
+  const fmtDateStr = new Date(date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+  const log = document.getElementById('incident-log');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = `<p class="log-meta">${fmtDateStr} — ${typeText} · ${units} unit${units>1?'s':''}</p><p>${notes}</p><p style="margin-top:6px;font-size:12px;color:var(--text-danger);font-weight:500">Financial impact: ${units} × ${fmt(unitAmt)} = <strong>${fmt(totalAmt)}</strong></p>`;
+  log.appendChild(entry);
+
+  incidentCount++;
+  ldExposure += totalAmt;
+  document.getElementById('ov-ld').textContent = fmt(ldExposure);
+  document.getElementById('ld-total-exp').textContent = fmt(ldExposure);
+  document.getElementById('ld-open').textContent = incidentCount;
+
+  const audit = document.getElementById('audit-log');
+  const auditEntry = document.createElement('div');
+  auditEntry.className = 'log-entry';
+  auditEntry.innerHTML = `<p class="log-meta">${fmtDateStr} — User</p><p>Incident logged: ${typeText}, ${units} unit${units>1?'s':''}. Financial impact: ${fmt(totalAmt)}. Notes: ${notes}</p>`;
+  audit.appendChild(auditEntry);
+
+  document.getElementById('inc-notes').value = '';
+  document.getElementById('inc-units').value = 1;
+  toggleIncidentForm();
+}
+
+function confirmCancel() {
+  if (confirm('Are you sure you want to notify cancellation? This action will be logged in the audit trail.')) {
+    const audit = document.getElementById('audit-log');
+    const entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.style.background = 'var(--bg-danger)';
+    entry.innerHTML = `<p class="log-meta">2026-05-21 — User</p><p>Cancellation notification sent for contract 0400BR01. Applicable cost: ${document.getElementById('sum-cost').textContent}.</p>`;
+    audit.appendChild(entry);
+    alert('Cancellation notified and logged in the audit trail.');
+  }
+}
+
+function exportData() {
+  const data = {
+    contract: document.getElementById('ref').value,
+    meeting: document.getElementById('mtg-date').value,
+    value: document.getElementById('contract-val').value,
+    weeks: getCurrentWeeks(),
+    rate: document.getElementById('sum-rate').textContent,
+    cancellationCost: document.getElementById('sum-cost').textContent,
+    ldExposure: fmt(ldExposure),
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'contract-0400BR01-export.json';
+  a.click();
+}
+
+function exportLD() {
+  const entries = [...document.querySelectorAll('#incident-log .log-entry')].map(e => e.innerText).join('\n---\n');
+  const blob = new Blob([entries], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ld-log-0400BR01.txt';
+  a.click();
+}
+
+// ─── Custom DD/MM/YYYY date picker helpers ───────────────────────────────────
+function dpParseDisplay(str) {
+  // accepts DD/MM/YYYY or partial
+  const m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const [, d, mo, y] = m;
+  const iso = `${y}-${mo.padStart(2,'0')}-${d.padStart(2,'0')}`;
+  const dt = new Date(iso);
+  if (isNaN(dt)) return null;
+  return iso;
+}
+
+function dpFormatIso(iso) {
+  if (!iso) return '';
+  const [y, mo, d] = iso.split('-');
+  return `${d}/${mo}/${y}`;
+}
+
+function dpAutoFormat(input) {
+  // auto-insert slashes as user types: 2 digits → slash, 4 digits → slash
+  let v = input.value.replace(/[^\d]/g, '');
+  if (v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+  if (v.length > 5) v = v.slice(0,5) + '/' + v.slice(5);
+  if (v.length > 10) v = v.slice(0,10);
+  input.value = v;
+}
+
+function dpTextInput(displayInput, id) {
+  dpAutoFormat(displayInput);
+  const iso = dpParseDisplay(displayInput.value);
+  const native = document.getElementById(id);
+  if (iso && native) {
+    native.value = iso;
+    native.dispatchEvent(new Event('change'));
+  }
+}
+
+function dpTextBlur(displayInput, id) {
+  const iso = dpParseDisplay(displayInput.value);
+  if (iso) displayInput.value = dpFormatIso(iso);
+}
+
+function dpNativeChange(nativeInput, id) {
+  // sync display when browser native picker is used
+  const wrap = document.getElementById('dp-' + id);
+  if (!wrap) return;
+  const display = wrap.querySelector('.dp-display');
+  if (display) display.value = dpFormatIso(nativeInput.value);
+}
+
+
+
+function updateCiBadge() {
+  const val = document.getElementById('incident-number').value;
+  const badge = document.getElementById('ci-incident-badge');
+  const num = document.getElementById('ci-incident-badge-num');
+  if (val) {
+    num.textContent = 'Incident #' + val;
+    badge.style.display = '';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+recalcAll();
+updateCalc();
+populateUnits();
+populateIncidentNumbers();
+loadCiStore();
+
+function logCancellationFromOverview() {
+  // Scroll to the cancellation incidents section and open the form
+  const section = document.getElementById('ci-form');
+
+  // Pre-fill incident number into CI form dropdown
+  const incNum = document.getElementById('incident-number').value;
+  document.getElementById('ci-incident-number').value = incNum;
+
+  // Pre-fill incident number into title field
+  if (incNum) document.getElementById('ci-title').value = incNum;
+
+  // Pre-fill SCIC code from overview
+  const scic = document.getElementById('ref').value || '';
+  document.getElementById('ci-scic').value = scic;
+
+  // Pre-fill meeting date
+  const mtgIso = document.getElementById('mtg-date').value;
+  if (mtgIso) {
+    document.getElementById('ci-mtg-date').value = mtgIso;
+    document.getElementById('dp-ci-mtg-date').querySelector('.dp-display').value = dpFormatIso(mtgIso);
+  }
+
+  // Pre-fill cancellation date
+  const cancelIso = document.getElementById('cancel-date').value;
+  if (cancelIso) {
+    document.getElementById('ci-cancel-date').value = cancelIso;
+    document.getElementById('dp-ci-cancel-date').querySelector('.dp-display').value = dpFormatIso(cancelIso);
+  }
+
+  // Pre-fill segment value
+  const segVal = document.getElementById('contract-val').value || '';
+  document.getElementById('ci-segment-val').value = segVal;
+
+  // Pre-fill location
+  const loc = document.getElementById('location').value;
+  document.getElementById('ci-location').value = loc;
+
+  // Recalculate weeks and cost in the form
+  calcCiWeeks();
+  calcCiCost();
+
+  // Sync incident number badge
+  updateCiBadge();
+
+  // Open the form if not already open
+  if (!section.classList.contains('open')) section.classList.add('open');
+
+  // Scroll into view
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── Cancellation Incident Logger ───────────────────────────────────────────
+
+// Store: { [scicCode]: [incident, ...] } — persisted via window.storage
+let ciStore = {};
+const STORAGE_KEY = 'ci-incidents';
+
+async function loadCiStore() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if (result && result.value) {
+      ciStore = JSON.parse(result.value);
+      renderCiLog();
+    }
+  } catch (e) {
+    // No saved data yet — start fresh
+    ciStore = {};
+  }
+}
+
+async function saveCiStore() {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(ciStore));
+  } catch (e) {
+    console.error('Failed to save incidents:', e);
+  }
+}
+
+
+function toggleCiForm() {
+  const f = document.getElementById('ci-form');
+  f.classList.toggle('open');
+}
+
+function getciWeeks() {
+  const mtg = document.getElementById('ci-mtg-date').value;
+  const can = document.getElementById('ci-cancel-date').value;
+  if (!mtg || !can) return null;
+  return Math.max(0, Math.floor((new Date(mtg) - new Date(can)) / (7*24*60*60*1000)));
+}
+
+function calcCiWeeks() {
+  const weeks = getciWeeks();
+  const disp = document.getElementById('ci-weeks-display');
+  if (weeks === null) { disp.textContent = '—'; disp.style.color = 'var(--text-secondary)'; updateCiCost(null); return; }
+  disp.textContent = weeks + ' week' + (weeks !== 1 ? 's' : '');
+  disp.style.color = weeks <= 1 ? 'var(--text-danger)' : weeks <= 3 ? 'var(--text-warning)' : 'var(--text-success)';
+  updateCiCost(weeks);
+}
+
+function calcCiCost() { updateCiCost(getciWeeks()); }
+
+function updateCiCost(weeks) {
+  const rawVal = document.getElementById('ci-segment-val').value.replace(/[^0-9.]/g,'');
+  const val = parseFloat(rawVal) || 0;
+  const loc = document.getElementById('ci-location').value;
+  const ta = loc === 'other' ? val * 0.1 : 0;
+  const base = Math.max(0, val - ta);
+  const w = (weeks !== null && weeks !== undefined) ? weeks : 0;
+  const rate = getRate(w);
+  const cost = base * (rate / 100);
+  document.getElementById('ci-cost-display').textContent = (val && weeks !== null) ? fmt(cost) : '—';
+  document.getElementById('ci-rate-display').textContent = (val && weeks !== null) ? rate + '%' : '—';
+}
+
+
+
+
+
+
+
+function saveCiIncident() {
+  const incidentNum = document.getElementById('ci-incident-number').value;
+  const title = (document.getElementById('ci-title').value || '').trim();
+  const scic = (document.getElementById('ci-scic').value || '').trim().toUpperCase();
+  const mtgVal = document.getElementById('ci-mtg-date').value;
+  const cancelVal = document.getElementById('ci-cancel-date').value;
+  const segVal = document.getElementById('ci-segment-val').value.replace(/[^0-9.]/g,'');
+  const loc = document.getElementById('ci-location').value;
+
+  if (!scic) { alert('Please enter a SCIC code.'); return; }
+  if (!mtgVal) { alert('Please enter a meeting date.'); return; }
+  if (!cancelVal) { alert('Please enter a cancellation date.'); return; }
+
+  const weeks = Math.max(0, Math.floor((new Date(mtgVal) - new Date(cancelVal)) / (7*24*60*60*1000)));
+  const segNum = parseFloat(segVal) || 0;
+  const ta = loc === 'other' ? segNum * 0.1 : 0;
+  const base = Math.max(0, segNum - ta);
+  const rate = getRate(weeks);
+  const cost = base * (rate / 100);
+
+  const locLabels = { brussels: 'Brussels (region)', luxembourg: 'Luxembourg (city)', other: 'Other' };
+
+  const incident = {
+    id: Date.now(),
+    incidentNum,
+    title,
+    scic,
+    mtgDate: mtgVal,
+    cancelDate: cancelVal,
+    weeks,
+    segmentVal: segNum,
+    location: locLabels[loc] || loc,
+    costAmount: cost,
+    costRate: rate,
+    loggedAt: new Date().toISOString()
+  };
+
+  if (!ciStore[scic]) ciStore[scic] = [];
+  ciStore[scic].push(incident);
+
+  renderCiLog();
+  saveCiStore();
+
+  // Reset form
+  document.getElementById('ci-incident-number').value = '';
+  document.getElementById('ci-title').value = '';
+  document.getElementById('ci-scic').value = '';
+  document.getElementById('ci-mtg-date').value = '';
+  document.getElementById('ci-cancel-date').value = '';
+  document.getElementById('ci-segment-val').value = '';
+  document.getElementById('ci-weeks-display').textContent = '—';
+  document.getElementById('ci-cost-display').textContent = '—';
+  document.getElementById('ci-rate-display').textContent = '—';
+  // reset datepicker displays
+  ['dp-ci-mtg-date','dp-ci-cancel-date'].forEach(id => {
+    const dp = document.getElementById(id);
+    if (dp) dp.querySelector('.dp-display').value = '';
+  });
+  toggleCiForm();
+
+  // Audit log
+  const audit = document.getElementById('audit-log');
+  const auditEntry = document.createElement('div');
+  auditEntry.className = 'log-entry';
+  const d = new Date(incident.loggedAt);
+  const dStr = d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) + ', ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  auditEntry.innerHTML = `<p class="log-meta">${dStr} — User</p><p>Cancellation incident logged for SCIC <strong>${scic}</strong>${title ? ' — ' + title : ''}. Meeting: ${fmtDate(mtgVal)}, Cancellation: ${fmtDate(cancelVal)}, Weeks: ${weeks}, Rate: ${rate}%, Cost: ${fmt(cost)}.</p>`;
+  audit.appendChild(auditEntry);
+}
+
+function fmtDate(val) {
+  if (!val) return '—';
+  return new Date(val).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function renderCiLog() {
+  const container = document.getElementById('ci-log');
+  const empty = document.getElementById('ci-empty');
+  const codes = Object.keys(ciStore);
+  if (codes.length === 0) {
+    if (empty) empty.style.display = '';
+    // Remove any accordions
+    container.querySelectorAll('.scic-accordion').forEach(el => el.remove());
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  // Rebuild all accordions
+  container.querySelectorAll('.scic-accordion').forEach(el => el.remove());
+
+  codes.forEach(scic => {
+    const incidents = ciStore[scic];
+    const existing = document.getElementById('ci-acc-' + scic);
+    const acc = existing || document.createElement('div');
+    acc.className = 'scic-accordion';
+    acc.id = 'ci-acc-' + scic;
+
+    const totalCost = incidents.reduce((s,i) => s + i.costAmount, 0);
+    const avgRate = incidents.reduce((s,i) => s + i.costRate, 0) / incidents.length;
+    const weeksChipClass = incidents[incidents.length-1].weeks <= 1 ? 'danger' : incidents[incidents.length-1].weeks <= 3 ? 'warning' : 'success';
+
+    acc.innerHTML = `
+      <div class="scic-accordion-head" onclick="toggleCiAcc('${scic}')">
+        <div class="scic-title">
+          <i class="ti ti-folder" style="font-size:14px;color:var(--text-secondary)"></i>
+          ${scic}
+          <span class="badge bd">${incidents.length} incident${incidents.length>1?'s':''}</span>
+        </div>
+        <div class="scic-meta">
+          <span style="color:var(--text-danger);font-weight:500">${fmt(totalCost)}</span>
+          <i class="ti ti-chevron-down" style="font-size:14px" id="ci-chevron-${scic}"></i>
+        </div>
+      </div>
+      <div class="scic-accordion-body" id="ci-body-${scic}">
+        ${incidents.map(inc => `
+          <div class="ci-entry">
+            <div class="ci-meta">
+              <span>${new Date(inc.loggedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>
+              <span>·</span>
+              <span>${inc.scic}</span>
+              ${inc.incidentNum ? '<span>·</span><span class="badge bi" style="font-size:10px">Incident #' + inc.incidentNum + '</span>' : ''}
+              ${inc.title ? '<span>·</span><span style="font-weight:500;color:var(--text-primary)">' + inc.title + '</span>' : ''}
+            </div>
+            <div class="ci-row">
+              ${inc.incidentNum ? '<div class="ci-kv"><span>Incident #</span><span>#' + inc.incidentNum + '</span></div>' : ''}
+              <div class="ci-kv"><span>Meeting</span><span>${fmtDate(inc.mtgDate)}</span></div>
+              <div class="ci-kv"><span>Cancellation</span><span>${fmtDate(inc.cancelDate)}</span></div>
+              <div class="ci-kv"><span>Weeks</span><span><span class="weeks-chip ${inc.weeks <= 1 ? 'danger' : inc.weeks <= 3 ? 'warning' : 'success'}">${inc.weeks}w</span></span></div>
+              <div class="ci-kv"><span>Segment value</span><span>${inc.segmentVal ? fmt(inc.segmentVal) : '—'}</span></div>
+              <div class="ci-kv"><span>Location</span><span>${inc.location}</span></div>
+            </div>
+            <div class="ci-cost">
+              <span>Cost: <strong>${fmt(inc.costAmount)}</strong></span>
+              <span>Rate: <strong>${inc.costRate}%</strong></span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(acc);
+  });
+}
+
+function toggleCiAcc(scic) {
+  const body = document.getElementById('ci-body-' + scic);
+  const chevron = document.getElementById('ci-chevron-' + scic);
+  body.classList.toggle('open');
+  if (chevron) chevron.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+</script>
+</body>
+</html>
